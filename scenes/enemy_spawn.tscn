@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0p8yfytu6ugd"]
+
+[ext_resource type="Script" path="res://scenes/enemy_spawn.gd" id="1_m8yfk"]
+
+[node name="EnemySpawn" type="Node2D"]
+script = ExtResource("1_m8yfk")
+
+[node name="Marker2D-N" type="Marker2D" parent="."]
+position = Vector2(315, -50)
+
+[node name="Marker2D-N2" type="Marker2D" parent="."]
+position = Vector2(382, -50)
+
+[node name="Marker2D-N3" type="Marker2D" parent="."]
+position = Vector2(455, -50)
+
+[node name="Marker2D - S" type="Marker2D" parent="."]
+position = Vector2(315, 800)
+
+[node name="Marker2D - S2" type="Marker2D" parent="."]
+position = Vector2(382, 800)
+
+[node name="Marker2D - S3" type="Marker2D" parent="."]
+position = Vector2(455, 800)
+
+[node name="Marker2D - E" type="Marker2D" parent="."]
+position = Vector2(800, 325)
+
+[node name="Marker2D - E2" type="Marker2D" parent="."]
+position = Vector2(800, 375)
+
+[node name="Marker2D - E3" type="Marker2D" parent="."]
+position = Vector2(800, 440)
+
+[node name="Marker2D - W" type="Marker2D" parent="."]
+position = Vector2(-50, 325)
+
+[node name="Marker2D - W2" type="Marker2D" parent="."]
+position = Vector2(-50, 375)
+
+[node name="Marker2D - W3" type="Marker2D" parent="."]
+position = Vector2(-50, 440)
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

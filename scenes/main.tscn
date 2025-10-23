@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://d0xcvvhutj1a1"]
+
+[ext_resource type="PackedScene" uid="uid://c64quqj0xmko5" path="res://scenes/world.tscn" id="1_36wsg"]
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_ookaq"]
+[ext_resource type="PackedScene" uid="uid://8r8wocdj2nl6" path="res://scenes/player.tscn" id="2_bxjug"]
+[ext_resource type="PackedScene" uid="uid://d0p8yfytu6ugd" path="res://scenes/enemy_spawn.tscn" id="3_vq4y2"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_ookaq")
+
+[node name="Node2D" parent="." instance=ExtResource("1_36wsg")]
+
+[node name="player" parent="." instance=ExtResource("2_bxjug")]
+
+[node name="EnemySpawn" parent="." instance=ExtResource("3_vq4y2")]
+
+[node name="Camera2D" type="Camera2D" parent="EnemySpawn"]
+position = Vector2(387, 412)
+zoom = Vector2(0.75, 0.75)
+
+[connection signal="hit_p" from="EnemySpawn" to="." method="_on_enemy_spawn_hit_p"]

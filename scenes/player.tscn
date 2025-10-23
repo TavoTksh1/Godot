@@ -1,0 +1,159 @@
+[gd_scene load_steps=21 format=3 uid="uid://8r8wocdj2nl6"]
+
+[ext_resource type="Texture2D" uid="uid://pck43wbkq6y8" path="res://assets/Ninja Adventure - Asset Pack/Actor/Characters/MaskFrog/SeparateAnim/Walk.png" id="1_6eb0e"]
+[ext_resource type="Script" path="res://scenes/movement.gd" id="1_8ywdr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fknen"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37fem"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhngb"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxb3k"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuffe"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r4ck"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sersr"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l30jg"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fsxc"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy7qi"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y80t0"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5ndx"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnjwl"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kx0o"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4je1y"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnxlp"]
+atlas = ExtResource("1_6eb0e")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_csgm8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fknen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37fem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhngb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxb3k")
+}],
+"loop": true,
+"name": &"walk0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuffe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r4ck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sersr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l30jg")
+}],
+"loop": true,
+"name": &"walk1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fsxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy7qi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y80t0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5ndx")
+}],
+"loop": true,
+"name": &"walk2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rnjwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kx0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4je1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnxlp")
+}],
+"loop": true,
+"name": &"walk3",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q0nxv"]
+radius = 20.0
+height = 54.0
+
+[node name="player" type="Node2D"]
+
+[node name="jugador" type="CharacterBody2D" parent="."]
+script = ExtResource("1_8ywdr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="jugador"]
+position = Vector2(1, -6.75)
+scale = Vector2(3.75, 4.53125)
+sprite_frames = SubResource("SpriteFrames_csgm8")
+animation = &"walk1"
+frame_progress = 0.533786
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jugador"]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_q0nxv")
