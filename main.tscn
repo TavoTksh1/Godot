@@ -1,22 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bhh1ewhbpkikb"]
-
-[ext_resource type="Script" path="res://player.gd" id="1_oay4l"]
-[ext_resource type="Texture2D" uid="uid://c76ui3kbnj2o6" path="res://icon.svg" id="2_2ii5w"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d1ao5"]
-size = Vector2(120, 120)
+[gd_scene format=3 uid="uid://bhh1ewhbpkikb"]
 
 [node name="Node2D" type="Node2D"]
 position = Vector2(76, 50)
-
-[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
-script = ExtResource("1_oay4l")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
-position = Vector2(0, 3.5)
-shape = SubResource("RectangleShape2D_d1ao5")
-one_way_collision_margin = 27.5
-debug_color = Color(0.58273, 0.425243, 0.898826, 0.42)
-
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
-texture = ExtResource("2_2ii5w")
